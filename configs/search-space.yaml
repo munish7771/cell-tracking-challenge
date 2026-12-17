@@ -1,0 +1,18 @@
+# Initial bounded tracking search. Keep this separate from model architecture
+# search: the baseline consumes fixed reference segmentation labels.
+parameters:
+  tracking_config.max_gap:
+    type: categorical
+    values: [1, 2, 3]
+  segmentation_config.min_frontier:
+    type: float
+    low: 0.1
+    high: 0.8
+    log: false
+objective:
+  metric: TRA
+  direction: maximize
+  validation_sequence: "02"
+budget:
+  max_trials: 20
+  seeds: [0]

@@ -1,0 +1,9 @@
+dataset: DIC-C2DH-HeLa
+dataset_root: data/DIC-C2DH-HeLa
+sequence: "01"
+input: reference_segmentation
+validation_sequence: "02"
+ultrack:
+  # Begin with ultrack defaults; record all resolved values in each run.
+  config: {}
+output_root: results
