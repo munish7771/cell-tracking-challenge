@@ -1,9 +1,15 @@
 dataset: DIC-C2DH-HeLa
 dataset_root: data/DIC-C2DH-HeLa
 sequence: "01"
-input: reference_segmentation
+input: raw_image
 validation_sequence: "02"
 ultrack:
-  # Begin with ultrack defaults; record all resolved values in each run.
+  # Begin with ultrack defaults; each run gets a private database under results/.
   config: {}
+evaluators: {}
+evaluation:
+  num_threads: 1
+preprocessing:
+  detect_foreground: {}
+  robust_invert: {}
 output_root: results

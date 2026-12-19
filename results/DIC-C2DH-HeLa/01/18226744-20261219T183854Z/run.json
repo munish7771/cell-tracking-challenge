@@ -1,0 +1,104 @@
+{
+  "run_id": "18226744-20261219T183854Z",
+  "created_utc": "2026-12-19T18:41:23.847508+00:00",
+  "status": "completed",
+  "experiment": "reference_tracking_mask_linking_oracle",
+  "interpretation": "Ultrack was supplied per-frame CTC TRA reference masks. This is an oracle-mask diagnostic, not an end-to-end result; DET/SEG/TRA must be interpreted accordingly.",
+  "dataset": "DIC-C2DH-HeLa",
+  "sequence": "01",
+  "frames": 84,
+  "frame_shape_yx": [
+    512,
+    512
+  ],
+  "input_files_sha256": "77ceaaf1d433e742db808715332401ee608c0f428ec191cc921ba41d9ebbc769",
+  "config_path": "/mnt/vast-kisski/home/munish.sharma/u36258/cell-tracking-challenge/configs/baseline.yaml",
+  "config": {
+    "dataset": "DIC-C2DH-HeLa",
+    "dataset_root": "data/DIC-C2DH-HeLa",
+    "sequence": "01",
+    "input": "reference_segmentation",
+    "validation_sequence": "02",
+    "ultrack": {
+      "config": {}
+    },
+    "evaluators": {},
+    "output_root": "results"
+  },
+  "resolved_ultrack_config": {
+    "data_config": {
+      "n_workers": 1,
+      "working_dir": "/mnt/vast-kisski/home/munish.sharma/u36258/cell-tracking-challenge/results/DIC-C2DH-HeLa/01/18226744-20261219T183854Z/ultrack",
+      "database": "sqlite",
+      "address": null,
+      "in_memory_db_id": 0
+    },
+    "segmentation_config": {
+      "min_area": 100,
+      "max_area": 1000000,
+      "n_workers": 1,
+      "min_frontier": 0.0,
+      "threshold": 0.5,
+      "max_noise": 0.0,
+      "random_seed": "frame",
+      "ws_hierarchy": "area",
+      "anisotropy_penalization": 0.0
+    },
+    "linking_config": {
+      "max_distance": 15.0,
+      "n_workers": 1,
+      "max_neighbors": 5,
+      "distance_weight": 0.0,
+      "z_score_threshold": 5.0
+    },
+    "tracking_config": {
+      "solver_name": "",
+      "appear_weight": -0.001,
+      "disappear_weight": -0.001,
+      "division_weight": -0.001,
+      "image_border_size": null,
+      "n_threads": -1,
+      "window_size": null,
+      "overlap_size": 1,
+      "solution_gap": 0.001,
+      "time_limit": 36000,
+      "method": 0,
+      "link_function": "power",
+      "power": 4,
+      "bias": -0.0,
+      "dismiss_weight_guess": null,
+      "include_weight_guess": null
+    }
+  },
+  "software": {
+    "python": "3.10.14 | packaged by conda-forge | (main, Mar 20 2024, 12:45:18) [GCC 12.3.0]",
+    "platform": "Linux-4.18.0-553.199.1.el8.0.1.g1.x86_64-x86_64-with-glibc2.28",
+    "ultrack": "0.6.3",
+    "numpy": "2.2.6",
+    "tifffile": "2025.5.10",
+    "git_revision": null
+  },
+  "runtime_seconds": {
+    "tracking_and_export": 139.45448523800587
+  },
+  "metrics": {
+    "DET": {
+      "available": false
+    },
+    "SEG": {
+      "available": false
+    },
+    "TRA": {
+      "available": false
+    }
+  },
+  "outputs": {
+    "ctc_export": "/mnt/vast-kisski/home/munish.sharma/u36258/cell-tracking-challenge/results/DIC-C2DH-HeLa/01/18226744-20261219T183854Z/ctc_export",
+    "tracks_csv": "/mnt/vast-kisski/home/munish.sharma/u36258/cell-tracking-challenge/results/DIC-C2DH-HeLa/01/18226744-20261219T183854Z/tracks.csv"
+  },
+  "diagnostic_guidance": [
+    "This experiment does not measure image-to-segmentation quality because reference masks are inputs.",
+    "Use the run time and Ultrack's logged stage output to assess whether linking/solving is computationally costly.",
+    "Install/configure all official CTC DET, SEG, and TRA evaluators and rerun for comparable scores."
+  ]
+}

@@ -12,7 +12,7 @@ Never use the challenge test set for tuning. Use it only for a final locked eval
 
 ## Baseline definition
 
-The quick local runner reads `*_GT/SEG/man_seg*.tif` label images and passes the time-first label stack to ultrack's labels input. This is a new linking baseline, not a reproduction of the published Ultrack CTC submission. To reproduce their submission, follow the dedicated [submission repository](https://github.com/royerlab/ultrack_CTC_submission), which documents Docker, an NVIDIA GPU with at least 12 GB of memory, and a Gurobi WLS license.
+The quick local runner reads `*_GT/SEG/man_seg*.tif` label images and passes the time-first label stack to Ultrack's labels input. It exports CTC result masks/lineage, runs available official DET/SEG/TRA evaluators, and records the resolved config, package versions, input fingerprint, and runtime in a unique run directory. This is a reference-mask linking baseline, not a reproduction of the published Ultrack CTC submission and not an end-to-end segmentation baseline. To reproduce their submission, follow the dedicated [submission repository](https://github.com/royerlab/ultrack_CTC_submission), which documents Docker, an NVIDIA GPU with at least 12 GB of memory, and a Gurobi WLS license.
 
 For reproducible trials, give every run a separate ultrack working database, then store the fully resolved configuration, package versions, git revision, wall time, stdout/stderr, and output labels/tracks for each sequence.
 
