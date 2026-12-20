@@ -11,8 +11,10 @@ requires-python = ">=3.10"
 dependencies = [
     "ultrack",
     "tifffile",
+    "imagecodecs",
     "numpy",
     "PyYAML",
+    "pillow",
 ]
 
 [project.optional-dependencies]

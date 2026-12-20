@@ -1,0 +1,20 @@
+$ /mnt/vast-kisski/home/munish.sharma/u36258/cell-tracking-challenge/.venv/bin/ctc_evaluate --gt data/DIC-C2DH-HeLa/01_GT --res results/DIC-C2DH-HeLa/01/raw-20261219T202601Z/evaluator/01_RES --det --seg --tra --num-threads 1
+exit_code=0
+
+--- stdout ---
+Evaluate sequence:  results/DIC-C2DH-HeLa/01/raw-20261219T202601Z/evaluator/01_RES  with ground truth:  data/DIC-C2DH-HeLa/01_GTwith results:  {'DET': 0.0, 'SEG': 0.0, 'TRA': 0.0, 'AOGM': np.float64(31055.0), 'AOGM_0': np.float64(12850.0), 'AOGM_NS': np.int64(0), 'AOGM_FN': np.int64(1118), 'AOGM_FP': np.int64(18225), 'AOGM_ED': 0, 'AOGM_EA': np.int64(1100), 'AOGM_EC': 0, 'OP_CSB': 0.0, 'OP_CTB': 0.0}  done!
+DET: 0.0
+SEG: 0.0
+TRA: 0.0
+AOGM: 3.1055e+04
+AOGM_0: 1.285e+04
+AOGM_NS: 0.0
+AOGM_FN: 1118.0
+AOGM_FP: 1.8225e+04
+AOGM_ED: 0.0
+AOGM_EA: 1100.0
+AOGM_EC: 0.0
+OP_CSB: 0.0
+OP_CTB: 0.0
+
+--- stderr ---

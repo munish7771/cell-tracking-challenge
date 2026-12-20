@@ -1,0 +1,44 @@
+{
+  "sequence": "01",
+  "run_dir": "/Users/munishsharma/Documents/GitHub/cell-tracking-challenge/results/DIC-C2DH-HeLa/01/raw-20261219T202601Z",
+  "run_mode": "raw_image_classical_preprocessing",
+  "explanation": {
+    "raw": "Original grayscale microscopy frame.",
+    "ground_truth": "Colorized CTC TRA labels over a faint raw-image background.",
+    "prediction": "Colorized Ultrack CTC labels over a faint raw-image background.",
+    "side_by_side": "Raw image, GT labels over raw, and Ultrack labels over raw."
+  },
+  "frames": [
+    {
+      "index": 0,
+      "raw": "t000.tif",
+      "gt": "man_track000.tif",
+      "prediction": "mask000.tif"
+    },
+    {
+      "index": 10,
+      "raw": "t010.tif",
+      "gt": "man_track010.tif",
+      "prediction": "mask010.tif"
+    },
+    {
+      "index": 30,
+      "raw": "t030.tif",
+      "gt": "man_track030.tif",
+      "prediction": "mask030.tif"
+    },
+    {
+      "index": 60,
+      "raw": "t060.tif",
+      "gt": "man_track060.tif",
+      "prediction": "mask060.tif"
+    },
+    {
+      "index": 83,
+      "raw": "t083.tif",
+      "gt": "man_track083.tif",
+      "prediction": "mask083.tif"
+    }
+  ],
+  "run_interpretation": "Raw images were processed with Ultrack detect_foreground and robust_invert defaults; this is a classical end-to-end baseline, not a learned segmentation model."
+}

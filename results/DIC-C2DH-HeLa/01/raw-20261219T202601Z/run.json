@@ -1,0 +1,134 @@
+{
+  "run_id": "raw-20261219T202601Z",
+  "created_utc": "2026-12-19T20:59:35.182361+00:00",
+  "status": "completed",
+  "experiment": "raw_image_classical_preprocessing",
+  "interpretation": "Raw images were processed with Ultrack detect_foreground and robust_invert defaults; this is a classical end-to-end baseline, not a learned segmentation model.",
+  "dataset": "DIC-C2DH-HeLa",
+  "sequence": "01",
+  "frames": 84,
+  "frame_shape_yx": [
+    512,
+    512
+  ],
+  "input_files_sha256": "aa0c2eb6eec8a3c110949dfd8795e3879e3d23feb558cc8bd904fb23e807ff27",
+  "config_path": "/mnt/vast-kisski/home/munish.sharma/u36258/cell-tracking-challenge/configs/baseline.yaml",
+  "config": {
+    "dataset": "DIC-C2DH-HeLa",
+    "dataset_root": "data/DIC-C2DH-HeLa",
+    "sequence": "01",
+    "input": "reference_segmentation",
+    "validation_sequence": "02",
+    "ultrack": {
+      "config": {}
+    },
+    "evaluators": {},
+    "output_root": "results"
+  },
+  "resolved_ultrack_config": {
+    "data_config": {
+      "n_workers": 1,
+      "working_dir": "/mnt/vast-kisski/home/munish.sharma/u36258/cell-tracking-challenge/results/DIC-C2DH-HeLa/01/raw-20261219T202601Z/ultrack",
+      "database": "sqlite",
+      "address": null,
+      "in_memory_db_id": 0
+    },
+    "segmentation_config": {
+      "min_area": 100,
+      "max_area": 1000000,
+      "n_workers": 1,
+      "min_frontier": 0.0,
+      "threshold": 0.5,
+      "max_noise": 0.0,
+      "random_seed": "frame",
+      "ws_hierarchy": "area",
+      "anisotropy_penalization": 0.0
+    },
+    "linking_config": {
+      "max_distance": 15.0,
+      "n_workers": 1,
+      "max_neighbors": 5,
+      "distance_weight": 0.0,
+      "z_score_threshold": 5.0
+    },
+    "tracking_config": {
+      "solver_name": "",
+      "appear_weight": -0.001,
+      "disappear_weight": -0.001,
+      "division_weight": -0.001,
+      "image_border_size": null,
+      "n_threads": -1,
+      "window_size": null,
+      "overlap_size": 1,
+      "solution_gap": 0.001,
+      "time_limit": 36000,
+      "method": 0,
+      "link_function": "power",
+      "power": 4,
+      "bias": -0.0,
+      "dismiss_weight_guess": null,
+      "include_weight_guess": null
+    }
+  },
+  "software": {
+    "python": "3.10.14 | packaged by conda-forge | (main, Mar 20 2024, 12:45:18) [GCC 12.3.0]",
+    "platform": "Linux-4.18.0-553.199.1.el8.0.1.g1.x86_64-x86_64-with-glibc2.28",
+    "ultrack": "0.6.3",
+    "numpy": "2.2.6",
+    "tifffile": "2025.5.10",
+    "git_revision": null
+  },
+  "runtime_seconds": {
+    "tracking_and_export": 1991.2280520960048
+  },
+  "metrics": {
+    "DET": {
+      "available": true,
+      "score": 0.0,
+      "exit_code": 0
+    },
+    "SEG": {
+      "available": true,
+      "score": 0.0,
+      "exit_code": 0
+    },
+    "TRA": {
+      "available": true,
+      "score": 0.0,
+      "exit_code": 0
+    }
+  },
+  "evaluation": {
+    "available": true,
+    "command": [
+      "/mnt/vast-kisski/home/munish.sharma/u36258/cell-tracking-challenge/.venv/bin/ctc_evaluate",
+      "--gt",
+      "data/DIC-C2DH-HeLa/01_GT",
+      "--res",
+      "results/DIC-C2DH-HeLa/01/raw-20261219T202601Z/evaluator/01_RES",
+      "--det",
+      "--seg",
+      "--tra",
+      "--num-threads",
+      "1"
+    ],
+    "exit_code": 0,
+    "stdout": "Evaluate sequence:  results/DIC-C2DH-HeLa/01/raw-20261219T202601Z/evaluator/01_RES  with ground truth:  data/DIC-C2DH-HeLa/01_GTwith results:  {'DET': 0.0, 'SEG': 0.0, 'TRA': 0.0, 'AOGM': np.float64(31055.0), 'AOGM_0': np.float64(12850.0), 'AOGM_NS': np.int64(0), 'AOGM_FN': np.int64(1118), 'AOGM_FP': np.int64(18225), 'AOGM_ED': 0, 'AOGM_EA': np.int64(1100), 'AOGM_EC': 0, 'OP_CSB': 0.0, 'OP_CTB': 0.0}  done!\nDET: 0.0\nSEG: 0.0\nTRA: 0.0\nAOGM: 3.1055e+04\nAOGM_0: 1.285e+04\nAOGM_NS: 0.0\nAOGM_FN: 1118.0\nAOGM_FP: 1.8225e+04\nAOGM_ED: 0.0\nAOGM_EA: 1100.0\nAOGM_EC: 0.0\nOP_CSB: 0.0\nOP_CTB: 0.0",
+    "stderr": "",
+    "scores": {
+      "DET": 0.0,
+      "SEG": 0.0,
+      "TRA": 0.0
+    },
+    "runtime_seconds": 9.704112729988992,
+    "log": "results/DIC-C2DH-HeLa/01/raw-20261219T202601Z/ctc_evaluate.log"
+  },
+  "outputs": {
+    "ctc_export": "/mnt/vast-kisski/home/munish.sharma/u36258/cell-tracking-challenge/results/DIC-C2DH-HeLa/01/raw-20261219T202601Z/ctc_export",
+    "tracks_csv": "/mnt/vast-kisski/home/munish.sharma/u36258/cell-tracking-challenge/results/DIC-C2DH-HeLa/01/raw-20261219T202601Z/tracks.csv"
+  },
+  "diagnostic_guidance": [
+    "Use saved foreground/contour inputs and per-stage logs to localize any segmentation or tracking errors.",
+    "Install py-ctcmetrics so ctc_evaluate is on PATH, then rerun evaluation."
+  ]
+}
